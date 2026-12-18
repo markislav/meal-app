@@ -1,0 +1,75 @@
+# XcodeGen spec for kJ Log. Generate the project with `xcodegen generate`;
+# kJLog.xcodeproj is a build product and is not committed.
+name: kJLog
+
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    # Xcode 26 ships the Swift 6.2 compiler; "6.0" is the Swift 6 language mode.
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  kJLog:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: kJLog
+        excludes:
+          - "Tests/**"
+          - "App/Info.plist"
+          - "App/kJLog.entitlements"
+    settings:
+      base:
+        PRODUCT_NAME: kJLog
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.kJLog
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: kJLog/App/kJLog.entitlements
+        # The checked-in Info.plist holds only the HealthKit usage strings;
+        # Xcode merges it with the generated keys (bundle id, version, launch screen).
+        INFOPLIST_FILE: kJLog/App/Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: kJ Log
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        # Core types are declared `nonisolated` against Xcode 26's default-MainActor mode.
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+
+  kJLogTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: kJLog/Tests/kJLogTests
+        excludes:
+          - "*.md"
+    dependencies:
+      - target: kJLog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.kJLogTests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  kJLog:
+    build:
+      targets:
+        kJLog: all
+        kJLogTests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - kJLogTests
