@@ -41,7 +41,7 @@ protocol HealthDataProviding: Sendable {
     func saveDietaryEnergy(kj: Double, date: Date) async throws
 }
 
-enum HealthDataError: LocalizedError, Equatable, Sendable {
+nonisolated enum HealthDataError: LocalizedError, Equatable, Sendable {
     case healthDataUnavailable
     case invalidEnergyValue(Double)
     case sharingNotAuthorized
@@ -66,7 +66,7 @@ enum HealthDataError: LocalizedError, Equatable, Sendable {
 // MARK: - Metrics
 
 /// The quantities kJ Log reads. Units are fixed here and nowhere else.
-enum HealthMetric: CaseIterable, Sendable {
+nonisolated enum HealthMetric: CaseIterable, Sendable {
     case activeEnergy
     case steps
 
@@ -87,7 +87,7 @@ enum HealthMetric: CaseIterable, Sendable {
     }
 }
 
-enum HealthUnits {
+nonisolated enum HealthUnits {
     /// The only energy unit used anywhere in kJ Log: `HKUnit.kilojoule()`.
     static var kilojoule: HKUnit { .jouleUnit(with: .kilo) }
 }
@@ -238,7 +238,7 @@ actor HealthStoreService {
 
 /// Carries HealthKit's observer completion handler into a `Task`. HealthKit
 /// allows calling it from any thread, and it is called exactly once.
-private struct ObserverCompletion: @unchecked Sendable {
+private nonisolated struct ObserverCompletion: @unchecked Sendable {
     let handler: () -> Void
     func finish() { handler() }
 }
