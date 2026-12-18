@@ -36,7 +36,7 @@ jobs:
           xcodebuild test \
             -project kJLog.xcodeproj \
             -scheme kJLog \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
             -resultBundlePath TestResults.xcresult
 
       - name: Upload test results
