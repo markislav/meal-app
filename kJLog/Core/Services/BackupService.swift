@@ -3,141 +3,59 @@ import SwiftData
 
 // MARK: - DTOs
 
-struct MealEntryDTO: Codable, Sendable, Equatable {
+nonisolated struct BatchCookDTO: Codable, Sendable, Equatable {
+    var id: UUID
+    var name: String
+    var createdAt: Date
+    var rawWeightGrams: Double
+    var kJPer100gRaw: Double
+    var cookedWeightGrams: Double
+    var remainingCookedGrams: Double
+    var isOverrideLocked: Bool
+}
+
+nonisolated struct MealEntryDTO: Codable, Sendable, Equatable {
     var id: UUID
     var timestamp: Date
-    var title: String
-    var totalKJ: Double
-    var proteinGrams: Double?
-    var sourceTypeRaw: String
-    var modifiers: [ModifierTag]
+    var name: String
+    var kJ: Double
+    var portionGrams: Double?
     var isOverrideLocked: Bool
-
-    init(_ m: MealEntry) {
-        id = m.id
-        timestamp = m.timestamp
-        title = m.title
-        totalKJ = m.totalKJ
-        proteinGrams = m.proteinGrams
-        sourceTypeRaw = m.sourceTypeRaw
-        modifiers = m.modifiers
-        isOverrideLocked = m.isOverrideLocked
-    }
-
-    func apply(to m: MealEntry) {
-        m.timestamp = timestamp
-        m.title = title
-        m.totalKJ = totalKJ
-        m.proteinGrams = proteinGrams
-        m.sourceTypeRaw = sourceTypeRaw
-        m.modifiers = modifiers
-        m.isOverrideLocked = isOverrideLocked
-    }
-
-    func makeModel() -> MealEntry {
-        let m = MealEntry(id: id, title: title, totalKJ: totalKJ, sourceType: .manual)
-        apply(to: m)
-        return m
-    }
+    var modifierTags: [ModifierTag]
+    /// Relinked to the `BatchCook` with this id on import.
+    var batchID: UUID?
+    var sourceTypeRaw: String
 }
 
-struct BatchCookDTO: Codable, Sendable, Equatable {
+nonisolated struct StaplePresetDTO: Codable, Sendable, Equatable {
     var id: UUID
     var name: String
-    var rawWeightGrams: Double
-    var rawKJPer100g: Double
-    var cookedWeightGrams: Double
-    var remainingGrams: Double
-    var createdAt: Date
-
-    init(_ b: BatchCook) {
-        id = b.id
-        name = b.name
-        rawWeightGrams = b.rawWeightGrams
-        rawKJPer100g = b.rawKJPer100g
-        cookedWeightGrams = b.cookedWeightGrams
-        remainingGrams = b.remainingGrams
-        createdAt = b.createdAt
-    }
-
-    func apply(to b: BatchCook) {
-        b.name = name
-        b.rawWeightGrams = rawWeightGrams
-        b.rawKJPer100g = rawKJPer100g
-        b.cookedWeightGrams = cookedWeightGrams
-        b.remainingGrams = remainingGrams
-        b.createdAt = createdAt
-    }
-
-    func makeModel() -> BatchCook {
-        BatchCook(
-            id: id,
-            name: name,
-            rawWeightGrams: rawWeightGrams,
-            rawKJPer100g: rawKJPer100g,
-            cookedWeightGrams: cookedWeightGrams,
-            remainingGrams: remainingGrams,
-            createdAt: createdAt
-        )
-    }
-}
-
-struct StaplePresetDTO: Codable, Sendable, Equatable {
-    var id: UUID
-    var name: String
-    var baseKJ: Double
-    var baseWeightGrams: Double?
+    var kJPer100g: Double
+    var defaultPortionGrams: Double
+    var isOverrideLocked: Bool
+    var modifierTags: [ModifierTag]
     var category: String
     var unitLabel: String
+    var kJPerUnit: Double?
     var quickAddIncrements: [Double]
-
-    init(_ s: StaplePreset) {
-        id = s.id
-        name = s.name
-        baseKJ = s.baseKJ
-        baseWeightGrams = s.baseWeightGrams
-        category = s.category
-        unitLabel = s.unitLabel
-        quickAddIncrements = s.quickAddIncrements
-    }
-
-    func apply(to s: StaplePreset) {
-        s.name = name
-        s.baseKJ = baseKJ
-        s.baseWeightGrams = baseWeightGrams
-        s.category = category
-        s.unitLabel = unitLabel
-        s.quickAddIncrements = quickAddIncrements
-    }
-
-    func makeModel() -> StaplePreset {
-        StaplePreset(
-            id: id,
-            name: name,
-            baseKJ: baseKJ,
-            baseWeightGrams: baseWeightGrams,
-            category: category,
-            unitLabel: unitLabel,
-            quickAddIncrements: quickAddIncrements
-        )
-    }
 }
 
-/// Top-level backup file. `energyUnit` is always "kJ" and is validated on import.
-struct BackupEnvelope: Codable, Sendable, Equatable {
+/// Top-level backup file. `energyUnit` is always "kJ" and is checked on import.
+nonisolated struct BackupEnvelope: Codable, Sendable, Equatable {
     var schemaVersion: Int
     var energyUnit: String
     var exportedAt: Date
-    var mealEntries: [MealEntryDTO]
     var batchCooks: [BatchCookDTO]
+    var mealEntries: [MealEntryDTO]
     var staplePresets: [StaplePresetDTO]
 }
 
 // MARK: - Errors
 
-enum BackupError: Error, Equatable, LocalizedError {
+nonisolated enum BackupError: Error, Equatable, LocalizedError {
     case unsupportedSchemaVersion(Int)
     case unsupportedEnergyUnit(String)
+    case missingBatch(mealID: UUID, batchID: UUID)
 
     var errorDescription: String? {
         switch self {
@@ -145,6 +63,8 @@ enum BackupError: Error, Equatable, LocalizedError {
             "This backup was made by a newer version of kJ Log (schema \(v))."
         case .unsupportedEnergyUnit(let u):
             "Backup energy unit \"\(u)\" is not supported. kJ Log only stores kJ."
+        case .missingBatch(let mealID, let batchID):
+            "Meal \(mealID) refers to batch \(batchID), which is neither in the backup nor on this device."
         }
     }
 }
@@ -153,56 +73,124 @@ enum BackupError: Error, Equatable, LocalizedError {
 
 /// Local-only JSON export/import so sideloaded builds survive provisioning expiry.
 /// Never touches the network. HealthKit data is not part of the backup.
-struct BackupService: Sendable {
+@MainActor
+enum BackupService {
 
-    static let currentSchemaVersion = 1
+    static let currentSchemaVersion = 2
     static let energyUnit = "kJ"
 
-    init() {}
+    /// Serialises every BatchCook, MealEntry and StaplePreset to JSON.
+    static func exportJSON(from context: ModelContext) throws -> Data {
+        let batches = try context.fetch(FetchDescriptor<BatchCook>(sortBy: [SortDescriptor(\.createdAt)]))
+        let meals = try context.fetch(FetchDescriptor<MealEntry>(sortBy: [SortDescriptor(\.timestamp)]))
+        let staples = try context.fetch(FetchDescriptor<StaplePreset>(sortBy: [SortDescriptor(\.name)]))
 
-    /// Serialises every MealEntry, BatchCook and StaplePreset to pretty-printed JSON.
-    func exportAll(context: ModelContext) throws -> Data {
         let envelope = BackupEnvelope(
-            schemaVersion: Self.currentSchemaVersion,
-            energyUnit: Self.energyUnit,
+            schemaVersion: currentSchemaVersion,
+            energyUnit: energyUnit,
             exportedAt: .now,
-            mealEntries: try context
-                .fetch(FetchDescriptor<MealEntry>(sortBy: [SortDescriptor(\.timestamp)]))
-                .map(MealEntryDTO.init),
-            batchCooks: try context
-                .fetch(FetchDescriptor<BatchCook>(sortBy: [SortDescriptor(\.createdAt)]))
-                .map(BatchCookDTO.init),
-            staplePresets: try context
-                .fetch(FetchDescriptor<StaplePreset>(sortBy: [SortDescriptor(\.name)]))
-                .map(StaplePresetDTO.init)
+            batchCooks: batches.map { dto($0) },
+            mealEntries: meals.map { dto($0) },
+            staplePresets: staples.map { dto($0) }
         )
-        return try Self.makeEncoder().encode(envelope)
+        return try makeEncoder().encode(envelope)
     }
 
     /// Merges a backup into the store, upserting by `id`.
     ///
-    /// - The whole file is decoded and validated before anything is written, so a
-    ///   corrupt or incompatible file leaves the store untouched.
+    /// - The whole file is decoded and checked before anything is written, so a
+    ///   corrupt or incompatible file leaves the store unchanged.
     /// - Records in the backup replace local records with the same id; local records
     ///   absent from the backup are kept (import never deletes data).
+    /// - Stored values are restored as-is: locked overrides are never recomputed.
     /// - On a save failure the context is rolled back.
-    func importAll(from data: Data, into context: ModelContext) throws {
-        let envelope = try Self.makeDecoder().decode(BackupEnvelope.self, from: data)
+    static func importJSON(_ data: Data, into context: ModelContext) throws {
+        let envelope = try makeDecoder().decode(BackupEnvelope.self, from: data)
 
-        guard envelope.schemaVersion <= Self.currentSchemaVersion else {
+        guard envelope.schemaVersion <= currentSchemaVersion else {
             throw BackupError.unsupportedSchemaVersion(envelope.schemaVersion)
         }
-        guard envelope.energyUnit == Self.energyUnit else {
+        guard envelope.energyUnit == energyUnit else {
             throw BackupError.unsupportedEnergyUnit(envelope.energyUnit)
         }
 
+        var batchesByID = Dictionary(
+            try context.fetch(FetchDescriptor<BatchCook>()).map { ($0.id, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let mealsByID = Dictionary(
+            try context.fetch(FetchDescriptor<MealEntry>()).map { ($0.id, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        let staplesByID = Dictionary(
+            try context.fetch(FetchDescriptor<StaplePreset>()).map { ($0.id, $0) },
+            uniquingKeysWith: { first, _ in first }
+        )
+
+        // Check every batch link before the first write.
+        let knownBatchIDs = Set(batchesByID.keys).union(envelope.batchCooks.map(\.id))
+        for meal in envelope.mealEntries {
+            if let batchID = meal.batchID, !knownBatchIDs.contains(batchID) {
+                throw BackupError.missingBatch(mealID: meal.id, batchID: batchID)
+            }
+        }
+
         do {
-            try upsert(envelope.mealEntries, into: context, id: \MealEntry.id,
-                       dtoID: \.id, apply: { $0.apply(to: $1) }, make: { $0.makeModel() })
-            try upsert(envelope.batchCooks, into: context, id: \BatchCook.id,
-                       dtoID: \.id, apply: { $0.apply(to: $1) }, make: { $0.makeModel() })
-            try upsert(envelope.staplePresets, into: context, id: \StaplePreset.id,
-                       dtoID: \.id, apply: { $0.apply(to: $1) }, make: { $0.makeModel() })
+            for d in envelope.batchCooks {
+                let b = batchesByID[d.id] ?? {
+                    let new = BatchCook(id: d.id, name: d.name, rawWeightGrams: d.rawWeightGrams,
+                                        kJPer100gRaw: d.kJPer100gRaw, cookedWeightGrams: d.cookedWeightGrams)
+                    context.insert(new)
+                    return new
+                }()
+                b.name = d.name
+                b.createdAt = d.createdAt
+                b.rawWeightGrams = d.rawWeightGrams
+                b.kJPer100gRaw = d.kJPer100gRaw
+                b.cookedWeightGrams = d.cookedWeightGrams
+                b.remainingCookedGrams = d.remainingCookedGrams
+                b.isOverrideLocked = d.isOverrideLocked
+                batchesByID[d.id] = b
+            }
+
+            var mealsByID = mealsByID
+            for d in envelope.mealEntries {
+                let m = mealsByID[d.id] ?? {
+                    let new = MealEntry(id: d.id, name: d.name, kJ: d.kJ)
+                    context.insert(new)
+                    return new
+                }()
+                m.timestamp = d.timestamp
+                m.name = d.name
+                m.kJ = d.kJ
+                m.portionGrams = d.portionGrams
+                m.isOverrideLocked = d.isOverrideLocked
+                m.modifierTags = d.modifierTags
+                m.batch = d.batchID.flatMap { batchesByID[$0] }
+                m.sourceTypeRaw = d.sourceTypeRaw
+                mealsByID[d.id] = m
+            }
+
+            var staplesByID = staplesByID
+            for d in envelope.staplePresets {
+                let s = staplesByID[d.id] ?? {
+                    let new = StaplePreset(id: d.id, name: d.name, kJPer100g: d.kJPer100g,
+                                           defaultPortionGrams: d.defaultPortionGrams)
+                    context.insert(new)
+                    return new
+                }()
+                s.name = d.name
+                s.kJPer100g = d.kJPer100g
+                s.defaultPortionGrams = d.defaultPortionGrams
+                s.isOverrideLocked = d.isOverrideLocked
+                s.modifierTags = d.modifierTags
+                s.category = d.category
+                s.unitLabel = d.unitLabel
+                s.kJPerUnit = d.kJPerUnit
+                s.quickAddIncrements = d.quickAddIncrements
+                staplesByID[d.id] = s
+            }
+
             try context.save()
         } catch {
             context.rollback()
@@ -210,55 +198,42 @@ struct BackupService: Sendable {
         }
     }
 
-    // MARK: - Private
+    // MARK: - Mapping
 
-    private func upsert<Model: PersistentModel, DTO>(
-        _ dtos: [DTO],
-        into context: ModelContext,
-        id modelID: KeyPath<Model, UUID>,
-        dtoID: KeyPath<DTO, UUID>,
-        apply: (DTO, Model) -> Void,
-        make: (DTO) -> Model
-    ) throws {
-        var existing: [UUID: Model] = [:]
-        for model in try context.fetch(FetchDescriptor<Model>()) {
-            existing[model[keyPath: modelID]] = model
-        }
-        for dto in dtos {
-            let key = dto[keyPath: dtoID]
-            if let model = existing[key] {
-                apply(dto, model)
-            } else {
-                let model = make(dto)
-                context.insert(model)
-                existing[key] = model // guards against duplicate ids within one file
-            }
-        }
+    private static func dto(_ b: BatchCook) -> BatchCookDTO {
+        BatchCookDTO(id: b.id, name: b.name, createdAt: b.createdAt, rawWeightGrams: b.rawWeightGrams,
+                     kJPer100gRaw: b.kJPer100gRaw, cookedWeightGrams: b.cookedWeightGrams,
+                     remainingCookedGrams: b.remainingCookedGrams, isOverrideLocked: b.isOverrideLocked)
     }
 
-    private static let isoFractional = Date.ISO8601FormatStyle(includingFractionalSeconds: true)
+    private static func dto(_ m: MealEntry) -> MealEntryDTO {
+        MealEntryDTO(id: m.id, timestamp: m.timestamp, name: m.name, kJ: m.kJ, portionGrams: m.portionGrams,
+                     isOverrideLocked: m.isOverrideLocked, modifierTags: m.modifierTags,
+                     batchID: m.batch?.id, sourceTypeRaw: m.sourceTypeRaw)
+    }
 
-    static func makeEncoder() -> JSONEncoder {
+    private static func dto(_ s: StaplePreset) -> StaplePresetDTO {
+        StaplePresetDTO(id: s.id, name: s.name, kJPer100g: s.kJPer100g, defaultPortionGrams: s.defaultPortionGrams,
+                        isOverrideLocked: s.isOverrideLocked, modifierTags: s.modifierTags,
+                        category: s.category, unitLabel: s.unitLabel, kJPerUnit: s.kJPerUnit,
+                        quickAddIncrements: s.quickAddIncrements)
+    }
+
+    // MARK: - Coding
+
+    /// Dates are written as their exact `timeIntervalSinceReferenceDate` Double, so they
+    /// round-trip bit-for-bit. (ISO-8601 strings keep milliseconds at best.)
+    nonisolated static func makeEncoder() -> JSONEncoder {
         let e = JSONEncoder()
         e.outputFormatting = [.prettyPrinted, .sortedKeys]
-        // Fractional seconds keep meal timestamps lossless across a round trip.
-        e.dateEncodingStrategy = .custom { date, encoder in
-            var c = encoder.singleValueContainer()
-            try c.encode(date.formatted(Self.isoFractional))
-        }
+        e.dateEncodingStrategy = .deferredToDate
+        e.nonConformingFloatEncodingStrategy = .throw
         return e
     }
 
-    static func makeDecoder() -> JSONDecoder {
+    nonisolated static func makeDecoder() -> JSONDecoder {
         let d = JSONDecoder()
-        d.dateDecodingStrategy = .custom { decoder in
-            let c = try decoder.singleValueContainer()
-            let string = try c.decode(String.self)
-            if let date = try? Date(string, strategy: Self.isoFractional) { return date }
-            if let date = try? Date(string, strategy: Date.ISO8601FormatStyle()) { return date }
-            throw DecodingError.dataCorruptedError(
-                in: c, debugDescription: "Invalid ISO-8601 date: \(string)")
-        }
+        d.dateDecodingStrategy = .deferredToDate
         return d
     }
 }

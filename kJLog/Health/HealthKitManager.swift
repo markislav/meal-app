@@ -8,7 +8,7 @@
 //
 //  Rules this file follows (CLAUDE.md):
 //  - Kilojoules only. Energy is read and written with
-//    `HKUnit.jouleUnit(with: .kilo)`. There is no kcal path and no 4.184 factor.
+//    `HKUnit.jouleUnit(with: .kilo)`. There is no other energy unit and no conversion factor.
 //  - HealthKit data never leaves the device. This file makes no network calls.
 //
 
@@ -112,10 +112,12 @@ actor HealthStoreService {
         [HKQuantityType(.dietaryEnergyConsumed)]
     }
 
-    /// Today's query window: local midnight (`Calendar.current`) to now.
-    /// Recomputed on every query, so it follows midnight and time-zone changes.
-    nonisolated static func todayInterval(now: Date = .now, calendar: Calendar = .current) -> DateInterval {
-        DateInterval(start: calendar.startOfDay(for: now), end: now)
+    /// Today's query window: ledger midnight to now. Uses the same
+    /// `LedgerCalendar` as the intake ledger so burn and intake share day
+    /// boundaries (Australia/Sydney, whatever the device's time zone).
+    /// Recomputed on every query, so it follows midnight.
+    nonisolated static func todayInterval(now: Date = .now, ledger: LedgerCalendar = .sydney) -> DateInterval {
+        DateInterval(start: ledger.dayInterval(containing: now).start, end: now)
     }
 
     // MARK: Authorization
