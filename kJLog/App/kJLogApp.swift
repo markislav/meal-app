@@ -3,7 +3,7 @@
 //  kJLog — App
 //
 //  Wires the app together: the SwiftData store, default staple seeding,
-//  the HealthKit manager, and the root view.
+//  the HealthKit manager, and the root `ContentView` tab bar.
 //
 //  Rules this file follows (CLAUDE.md):
 //  - Offline-first: one on-disk SwiftData store, no cloud sync.
@@ -54,7 +54,7 @@ struct kJLogApp: App {
     var body: some Scene {
         WindowGroup {
             if let modelContainer {
-                LedgerView(health: health)
+                ContentView(health: health)
                     .environment(health)
                     .modelContainer(modelContainer)
             } else {

@@ -12,7 +12,7 @@ final class TakeawayTemplatesTests: XCTestCase {
     /// A charcoal chicken with user-entered values.
     private func filledChicken() -> TakeawayTemplate {
         var t = TakeawayTemplates.charcoalChicken
-        t.baseKJ = 2_400
+        t.defaultKJ = 2_400
         t.chips = t.chips.map { chip in
             var c = chip
             switch chip.key {
@@ -31,7 +31,7 @@ final class TakeawayTemplatesTests: XCTestCase {
 
     func testCatalogShipsNoKJValues() {
         for template in TakeawayTemplates.all {
-            XCTAssertNil(template.baseKJ, template.name)
+            XCTAssertNil(template.defaultKJ, template.name)
             XCTAssertTrue(template.chips.allSatisfy { $0.kJMagnitude == nil }, template.name)
             XCTAssertTrue(template.needsValue)
         }
@@ -78,20 +78,20 @@ final class TakeawayTemplatesTests: XCTestCase {
 
     func testUnapplyIsInverseOfApply() throws {
         let tags = [ModifierTag(label: "- Skin", kJDelta: -650), ModifierTag(label: "+ 1 Large Piece", kJDelta: 1_100)]
-        let applied = try TakeawayMath.total(baseKJ: 2_400, applying: tags)
+        let applied = try TakeawayMath.total(defaultKJ: 2_400, applying: tags)
         XCTAssertEqual(applied, 2_850)
         XCTAssertEqual(try TakeawayMath.total(applied, unapplying: tags), 2_400)
     }
 
     func testMissingBaseThrows() {
         XCTAssertThrowsError(try TakeawayMath.result(for: TakeawayTemplates.burger, selection: .init())) {
-            XCTAssertEqual($0 as? TakeawayMathError, .missingBaseKJ)
+            XCTAssertEqual($0 as? TakeawayMathError, .missingDefaultKJ)
         }
     }
 
     func testSelectingChipWithoutValueThrows() {
         var t = TakeawayTemplates.burger
-        t.baseKJ = 2_000
+        t.defaultKJ = 2_000
         XCTAssertThrowsError(try TakeawayMath.result(for: t, selection: TakeawaySelection().applying("bun"))) {
             XCTAssertEqual($0 as? TakeawayMathError, .missingChipValue(label: "- Bun"))
         }
@@ -105,26 +105,26 @@ final class TakeawayTemplatesTests: XCTestCase {
 
     func testDeductionsBeyondBaseThrowRatherThanClampToZero() {
         var t = filledChicken()
-        t.baseKJ = 500
+        t.defaultKJ = 500
         XCTAssertThrowsError(try TakeawayMath.result(for: t, selection: TakeawaySelection().applying("skin"))) {
             guard case .deductionsExceedBase = $0 as? TakeawayMathError else { return XCTFail("\($0)") }
         }
     }
 
     func testDeductionsExactlyCancellingBaseGiveZero() throws {
-        XCTAssertEqual(try TakeawayMath.total(baseKJ: 0.3, applying: [
+        XCTAssertEqual(try TakeawayMath.total(defaultKJ: 0.3, applying: [
             ModifierTag(label: "a", kJDelta: -0.1), ModifierTag(label: "b", kJDelta: -0.2),
         ]), 0)
     }
 
     func testNonFiniteInputsThrow() {
         var t = filledChicken()
-        t.baseKJ = .nan
+        t.defaultKJ = .nan
         XCTAssertThrowsError(try TakeawayMath.result(for: t, selection: .init()))
         t = filledChicken()
         t.chips[0].kJMagnitude = .infinity
         XCTAssertThrowsError(try TakeawayMath.result(for: t, selection: TakeawaySelection().applying(t.chips[0].key)))
-        XCTAssertThrowsError(try TakeawayMath.total(baseKJ: -1, applying: []))
+        XCTAssertThrowsError(try TakeawayMath.total(defaultKJ: -1, applying: []))
     }
 
     // MARK: Preset bridge
@@ -147,13 +147,13 @@ final class TakeawayTemplatesTests: XCTestCase {
         preset.kJPerUnit = 2_000
         preset.modifierTags = [ModifierTag(label: "- Bun", kJDelta: 500)]  // a deduction stored as positive
         let merged = TakeawayTemplates.merged(TakeawayTemplates.burger, with: preset)
-        XCTAssertEqual(merged.baseKJ, 2_000)
+        XCTAssertEqual(merged.defaultKJ, 2_000)
         XCTAssertNil(merged.chip("bun")?.kJMagnitude)
     }
 
     func testPartialEntryStoresOnlyValuedChips() {
         var t = TakeawayTemplates.burger
-        t.baseKJ = 2_000
+        t.defaultKJ = 2_000
         t.chips[0].kJMagnitude = 700  // - Bun
         let preset = TakeawayTemplates.makePreset(for: t)
         XCTAssertEqual(preset.modifierTags, [ModifierTag(label: "- Bun", kJDelta: -700)])

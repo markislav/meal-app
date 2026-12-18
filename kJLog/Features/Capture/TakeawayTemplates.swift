@@ -10,7 +10,7 @@ import Foundation
 // user never sees an invented kJ figure or a silent 0.
 //
 // User-entered values persist as a per-unit `StaplePreset` (category "Takeaway",
-// unitLabel "serve", kJPerUnit = base kJ, modifierTags = signed chip deltas), so
+// unitLabel "serve", kJPerUnit = defaultKJ, modifierTags = signed chip deltas), so
 // they are covered by SwiftData and the JSON backup without a new model.
 
 // MARK: - Chip
@@ -74,11 +74,11 @@ nonisolated struct TakeawayTemplate: Codable, Sendable, Hashable, Identifiable {
     var name: String
     var symbolName: String
     /// kJ for one standard serve as ordered. nil until the user enters it.
-    var baseKJ: Double?
+    var defaultKJ: Double?
     /// Display and storage order. `MealEntry.modifierTags` keeps this order.
     var chips: [ModifierChip]
 
-    var needsValue: Bool { baseKJ == nil || chips.contains(where: \.needsValue) }
+    var needsValue: Bool { defaultKJ == nil || chips.contains(where: \.needsValue) }
 
     func chip(_ key: String) -> ModifierChip? { chips.first { $0.key == key } }
 }
@@ -93,7 +93,7 @@ nonisolated enum TakeawayTemplates {
         id: UUID(uuidString: "7A4D2E10-3C55-4B8E-8F21-000000000001")!,
         name: "Burger",
         symbolName: "takeoutbag.and.cup.and.straw",
-        baseKJ: nil,
+        defaultKJ: nil,
         chips: [ModifierChips.bun, ModifierChips.sauce, ModifierChips.picklesSlaw]
     )
 
@@ -101,7 +101,7 @@ nonisolated enum TakeawayTemplates {
         id: UUID(uuidString: "7A4D2E10-3C55-4B8E-8F21-000000000002")!,
         name: "Charcoal Chicken",
         symbolName: "flame",
-        baseKJ: nil,
+        defaultKJ: nil,
         chips: [ModifierChips.skin, ModifierChips.sauce, ModifierChips.picklesSlaw, ModifierChips.largePiece]
     )
 
@@ -109,7 +109,7 @@ nonisolated enum TakeawayTemplates {
         id: UUID(uuidString: "7A4D2E10-3C55-4B8E-8F21-000000000003")!,
         name: "Vietnamese Noodle Salad",
         symbolName: "leaf",
-        baseKJ: nil,
+        defaultKJ: nil,
         chips: [ModifierChips.riceNoodles, ModifierChips.sauce, ModifierChips.picklesSlaw]
     )
 
@@ -117,7 +117,7 @@ nonisolated enum TakeawayTemplates {
         id: UUID(uuidString: "7A4D2E10-3C55-4B8E-8F21-000000000004")!,
         name: "Burrito Bowl",
         symbolName: "fork.knife",
-        baseKJ: nil,
+        defaultKJ: nil,
         chips: [ModifierChips.riceNoodles, ModifierChips.sauce, ModifierChips.picklesSlaw, ModifierChips.largePiece]
     )
 
@@ -132,7 +132,7 @@ nonisolated enum TakeawayTemplates {
         guard let preset else { return template }
         var result = template
         if let base = preset.kJPerUnit, base.isFinite, base >= 0 {
-            result.baseKJ = base
+            result.defaultKJ = base
         }
         result.chips = template.chips.map { chip in
             var chip = chip
@@ -154,7 +154,7 @@ nonisolated enum TakeawayTemplates {
         preset.unitLabel = presetUnitLabel
         preset.kJPer100g = 0
         preset.defaultPortionGrams = 0
-        preset.kJPerUnit = template.baseKJ
+        preset.kJPerUnit = template.defaultKJ
         preset.quickAddIncrements = [1]
         preset.modifierTags = template.chips.compactMap(\.tag)
         // The user typed these figures. Nothing may recompute or reseed them.
@@ -172,9 +172,9 @@ nonisolated enum TakeawayTemplates {
 
 nonisolated enum TakeawayMathError: Error, Equatable, Sendable {
     /// The template has no base kJ yet.
-    case missingBaseKJ
+    case missingDefaultKJ
     /// Base kJ is negative or non-finite.
-    case invalidBaseKJ
+    case invalidDefaultKJ
     /// A selected chip has no kJ yet.
     case missingChipValue(label: String)
     /// A chip's kJ is negative or non-finite.
@@ -209,7 +209,7 @@ nonisolated struct TakeawaySelection: Sendable, Hashable {
 
 /// The result of applying a selection to a template.
 nonisolated struct TakeawayResult: Sendable, Hashable {
-    let baseKJ: Double
+    let defaultKJ: Double
     /// In template order, signed (deductions negative).
     let appliedTags: [ModifierTag]
     let totalKJ: Double
@@ -223,8 +223,8 @@ nonisolated enum TakeawayMath {
     /// Throws instead of returning a placeholder: missing base or chip values,
     /// negative or non-finite inputs, unknown keys, or a total below 0.
     static func result(for template: TakeawayTemplate, selection: TakeawaySelection) throws -> TakeawayResult {
-        guard let base = template.baseKJ else { throw TakeawayMathError.missingBaseKJ }
-        guard base.isFinite, base >= 0 else { throw TakeawayMathError.invalidBaseKJ }
+        guard let base = template.defaultKJ else { throw TakeawayMathError.missingDefaultKJ }
+        guard base.isFinite, base >= 0 else { throw TakeawayMathError.invalidDefaultKJ }
 
         let knownKeys = Set(template.chips.map(\.key))
         if let unknown = selection.appliedKeys.subtracting(knownKeys).sorted().first {
@@ -242,21 +242,21 @@ nonisolated enum TakeawayMath {
             tags.append(tag)
         }
 
-        let total = try total(baseKJ: base, applying: tags)
-        return TakeawayResult(baseKJ: base, appliedTags: tags, totalKJ: total)
+        let total = try total(defaultKJ: base, applying: tags)
+        return TakeawayResult(defaultKJ: base, appliedTags: tags, totalKJ: total)
     }
 
     /// base + Σ tag deltas. The low-level helper for any list of `ModifierTag`s.
-    static func total(baseKJ: Double, applying tags: [ModifierTag]) throws -> Double {
-        guard baseKJ.isFinite, baseKJ >= 0 else { throw TakeawayMathError.invalidBaseKJ }
-        var total = baseKJ
+    static func total(defaultKJ: Double, applying tags: [ModifierTag]) throws -> Double {
+        guard defaultKJ.isFinite, defaultKJ >= 0 else { throw TakeawayMathError.invalidDefaultKJ }
+        var total = defaultKJ
         for tag in tags {
             guard tag.kJDelta.isFinite else { throw TakeawayMathError.invalidChipValue(label: tag.label) }
             total += tag.kJDelta
         }
-        guard total.isFinite else { throw TakeawayMathError.invalidBaseKJ }
+        guard total.isFinite else { throw TakeawayMathError.invalidDefaultKJ }
         // Clear the FP residue left when deductions exactly cancel the base.
-        if abs(total) <= baseKJ * 1e-12 { total = 0 }
+        if abs(total) <= defaultKJ * 1e-12 { total = 0 }
         guard total >= 0 else { throw TakeawayMathError.deductionsExceedBase(totalKJ: total) }
         return total
     }
@@ -264,7 +264,7 @@ nonisolated enum TakeawayMath {
     /// The inverse of `total`: takes `tags` back off a total that already includes them.
     static func total(_ currentKJ: Double, unapplying tags: [ModifierTag]) throws -> Double {
         let inverted = tags.map { ModifierTag(label: $0.label, kJDelta: -$0.kJDelta) }
-        return try total(baseKJ: currentKJ, applying: inverted)
+        return try total(defaultKJ: currentKJ, applying: inverted)
     }
 }
 
@@ -273,9 +273,9 @@ nonisolated enum TakeawayMath {
 extension TakeawayMathError {
     nonisolated var message: String {
         switch self {
-        case .missingBaseKJ:
+        case .missingDefaultKJ:
             "Enter this order's kJ from the menu board or nutrition panel."
-        case .invalidBaseKJ:
+        case .invalidDefaultKJ:
             "The base kJ must be a number of 0 or more."
         case .missingChipValue(let label):
             "Enter a kJ value for “\(label)” before applying it."

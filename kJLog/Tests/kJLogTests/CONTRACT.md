@@ -142,9 +142,9 @@ file that imports HealthKit, and on common third-party analytics SDK imports.
 
 ## Features/Capture (Sprint 2, @agent-vision; tests: TakeawayTemplatesTests.swift)
 
-- `TakeawayTemplates.all` ships names and chips only. Every `baseKJ` and chip `kJMagnitude`
+- `TakeawayTemplates.all` ships names and chips only. Every `defaultKJ` and chip `kJMagnitude`
   is `nil` until the user enters it (rule 2). User values persist as a per-unit
-  `StaplePreset` (same `id` as the template, category `"Takeaway"`, `kJPerUnit` = base,
+  `StaplePreset` (same `id` as the template, category `"Takeaway"`, `kJPerUnit` = `defaultKJ`,
   `modifierTags` = signed chip deltas, `isOverrideLocked = true`), so backups cover them.
 - `TakeawayMath.result(for:selection:)` = base + Σ applied deltas in template order. It throws
   `TakeawayMathError` for a missing or invalid base or chip value, an unknown chip, or a

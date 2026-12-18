@@ -13,31 +13,47 @@ import SwiftData
 struct LedgerView: View {
     let health: any HealthDataProviding
 
-    @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var day = LedgerCalendar.sydney.dayInterval(containing: .now)
+    @State private var showingClarifier = false
 
     var body: some View {
-        LedgerDayView(day: day, health: health)
-            // A new ledger day rebuilds the feed's @Query with the new bounds.
-            .id(day.start)
-            .preferredColorScheme(.dark)
-            .task {
-                // Idempotent and versioned; safe on every appearance.
-                _ = try? DefaultStaples.seedIfNeeded(context: modelContext)
-            }
-            .task(id: day.end) {
-                // Roll over at Sydney midnight even if the app stays open.
-                let wait = day.end.timeIntervalSinceNow
-                if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
-                guard !Task.isCancelled else { return }
-                rollDayIfNeeded()
-            }
-            .onChange(of: scenePhase) { _, phase in
-                guard phase == .active else { return }
-                rollDayIfNeeded()
-                Task { await health.refreshTodayMetrics() }
-            }
+        // Default staples are seeded once per launch in kJLogApp, not here.
+        NavigationStack {
+            LedgerDayView(day: day, health: health)
+                // A new ledger day rebuilds the feed's @Query with the new bounds.
+                .id(day.start)
+                .navigationTitle("Ledger")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbarBackground(.black, for: .navigationBar)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showingClarifier = true
+                        } label: {
+                            Label("Plate Clarifier", systemImage: "camera")
+                        }
+                    }
+                }
+        }
+        .preferredColorScheme(.dark)
+        // Test entry point until live camera capture is wired: shows every
+        // clarifier question. The answers are not logged yet.
+        .sheet(isPresented: $showingClarifier) {
+            PlateClarifierSheet(contexts: ClarifierContext.allCases) { _ in }
+        }
+        .task(id: day.end) {
+            // Roll over at Sydney midnight even if the app stays open.
+            let wait = day.end.timeIntervalSinceNow
+            if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
+            guard !Task.isCancelled else { return }
+            rollDayIfNeeded()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            rollDayIfNeeded()
+            Task { await health.refreshTodayMetrics() }
+        }
     }
 
     private func rollDayIfNeeded() {

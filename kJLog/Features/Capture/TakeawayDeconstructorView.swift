@@ -10,6 +10,8 @@ import SwiftData
 struct TakeawayDeconstructorView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    /// False when shown as a tab root, where there is nothing to cancel back to.
+    @Environment(\.isPresented) private var isPresented
     @Environment(\.locale) private var locale
 
     @Query private var presets: [StaplePreset]
@@ -39,7 +41,7 @@ struct TakeawayDeconstructorView: View {
     private var outcome: Result<TakeawayResult, TakeawayMathError> {
         do { return .success(try TakeawayMath.result(for: template, selection: selection)) }
         catch let error as TakeawayMathError { return .failure(error) }
-        catch { return .failure(.invalidBaseKJ) }
+        catch { return .failure(.invalidDefaultKJ) }
     }
 
     // MARK: Body
@@ -59,8 +61,10 @@ struct TakeawayDeconstructorView: View {
             .navigationTitle("Takeaway")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                if isPresented {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") { dismiss() }
+                    }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Edit kJ") { editing = template }
@@ -94,9 +98,9 @@ struct TakeawayDeconstructorView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Image(systemName: item.symbolName).font(.title3)
                             Text(item.name).font(.subheadline.weight(.semibold)).lineLimit(2)
-                            Text(item.baseKJ.map { BatchMathService.formattedKJ($0, locale: locale) } ?? "Set kJ")
+                            Text(item.defaultKJ.map { BatchMathService.formattedKJ($0, locale: locale) } ?? "Set kJ")
                                 .font(.caption.monospacedDigit())
-                                .foregroundStyle(item.baseKJ == nil ? .orange : .secondary)
+                                .foregroundStyle(item.defaultKJ == nil ? .orange : .secondary)
                         }
                         .frame(width: 128, alignment: .leading)
                         .padding(12)
@@ -125,7 +129,7 @@ struct TakeawayDeconstructorView: View {
                     .contentTransition(.numericText(value: result.totalKJ))
                     .animation(.snappy, value: result.totalKJ)
                 if !result.appliedTags.isEmpty {
-                    Text("Base \(BatchMathService.formattedKJ(result.baseKJ, locale: locale))")
+                    Text("Base \(BatchMathService.formattedKJ(result.defaultKJ, locale: locale))")
                         .font(.footnote.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
@@ -136,7 +140,7 @@ struct TakeawayDeconstructorView: View {
                 Label(error.message, systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote)
                     .foregroundStyle(.orange)
-                if error == .missingBaseKJ {
+                if error == .missingDefaultKJ {
                     Button("Enter kJ") { editing = template }
                         .buttonStyle(.bordered)
                 }
@@ -195,8 +199,10 @@ struct TakeawayDeconstructorView: View {
         modelContext.insert(entry)
         do {
             try modelContext.save()
+            // Clear the chips so a tab-root instance is ready for the next order.
+            selection = TakeawaySelection()
             onLogged(entry)
-            dismiss()
+            if isPresented { dismiss() }
         } catch {
             modelContext.delete(entry)
             saveError = error.localizedDescription
@@ -341,7 +347,7 @@ private struct TakeawayTemplateEditor: View {
 
     private var edited: TakeawayTemplate {
         var result = template
-        if case .value(let v) = parse(baseText) { result.baseKJ = v } else { result.baseKJ = nil }
+        if case .value(let v) = parse(baseText) { result.defaultKJ = v } else { result.defaultKJ = nil }
         result.chips = template.chips.map { chip in
             var chip = chip
             if case .value(let v) = parse(chipTexts[chip.key, default: ""]) { chip.kJMagnitude = v } else { chip.kJMagnitude = nil }
@@ -352,7 +358,7 @@ private struct TakeawayTemplateEditor: View {
 
     private func load() {
         let format = FloatingPointFormatStyle<Double>.number.locale(locale).grouping(.never)
-        baseText = template.baseKJ.map { $0.formatted(format) } ?? ""
+        baseText = template.defaultKJ.map { $0.formatted(format) } ?? ""
         for chip in template.chips {
             chipTexts[chip.key] = chip.kJMagnitude.map { $0.formatted(format) } ?? ""
         }
