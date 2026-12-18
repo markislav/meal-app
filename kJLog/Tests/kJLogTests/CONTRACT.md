@@ -139,3 +139,18 @@ share the same boundaries.
 Scans `kJLog/` (excluding `Tests/`) from the host filesystem. Fails on any
 `kcal`/`calorie`/`4.184`, on networking outside `Features/Capture/`, on networking in any
 file that imports HealthKit, and on common third-party analytics SDK imports.
+
+## Features/Capture (Sprint 2, @agent-vision; tests: TakeawayTemplatesTests.swift)
+
+- `TakeawayTemplates.all` ships names and chips only. Every `baseKJ` and chip `kJMagnitude`
+  is `nil` until the user enters it (rule 2). User values persist as a per-unit
+  `StaplePreset` (same `id` as the template, category `"Takeaway"`, `kJPerUnit` = base,
+  `modifierTags` = signed chip deltas, `isOverrideLocked = true`), so backups cover them.
+- `TakeawayMath.result(for:selection:)` = base + Σ applied deltas in template order. It throws
+  `TakeawayMathError` for a missing or invalid base or chip value, an unknown chip, or a
+  total below 0. It never clamps or returns a placeholder 0. `TakeawaySelection` is a value
+  type, so toggling never mutates the template.
+- Logging writes `MealEntry(name:kJ:modifierTags:sourceType: .takeaway)`.
+- Cloud Vision: `CloudVisionConsent` defaults to not granted. A sender must take a
+  `CloudVisionConsentGrant`, which only `CloudVisionConsent.grant()` can produce. The only
+  implementation, `CloudVisionAssistStub`, never transmits.
