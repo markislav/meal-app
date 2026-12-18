@@ -14,12 +14,19 @@ final class BackupServiceTests: XCTestCase {
 
     // MARK: - Fixtures
 
+    /// Containers made by this test. A `ModelContext` does not keep its
+    /// container alive, and SwiftData crashes if the container is released
+    /// while its context is still in use, so the test holds them here.
+    private var containers: [ModelContainer] = []
+
     private func makeInMemoryContainer() throws -> ModelContainer {
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
-        return try ModelContainer(
+        let container = try ModelContainer(
             for: MealEntry.self, BatchCook.self, StaplePreset.self,
             configurations: config
         )
+        containers.append(container)
+        return container
     }
 
     // Fixed IDs/dates so failures are reproducible. Sub-second timestamps catch
