@@ -54,7 +54,7 @@ struct kJLogApp: App {
     var body: some Scene {
         WindowGroup {
             if let modelContainer {
-                LedgerView()
+                LedgerView(health: health)
                     .environment(health)
                     .modelContainer(modelContainer)
             } else {
