@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- HealthKit (owned by @agent-health). Merge these keys into the target's Info.plist. -->
+	<key>NSHealthShareUsageDescription</key>
+	<string>kJ Log reads your Active Energy (in kilojoules) and Step Count from Apple Health, including live updates from your Apple Watch, so it can show today's burn and step progress against your goals. This data stays on your device.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>If you turn it on, kJ Log can save the dietary energy you log (in kilojoules) to Apple Health. This is optional and the data stays on your device.</string>
+</dict>
+</plist>
