@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Snap & Flip valuation response (v1)",
+  "description": "Every amount is an integer number of AUD cents, so no floating-point money crosses the wire.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "item", "searchQuery", "currency", "estimatedSoldCents", "lowCents", "highCents", "confidence", "basis", "lowLocalCompConfidence", "comps", "visiblePriceTagCents", "suggestedParcel", "electrical", "demandNote", "notices"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identified", "title", "brand", "model", "category", "size", "colour", "material", "condition", "flaws", "keywords", "identificationConfidence"],
+      "properties": {
+        "identified": { "type": "boolean" },
+        "title": { "type": "string" },
+        "brand": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] },
+        "category": { "type": "string" },
+        "size": { "type": ["string", "null"] },
+        "colour": { "type": ["string", "null"] },
+        "material": { "type": ["string", "null"] },
+        "condition": { "enum": ["new_with_tags", "like_new", "good", "fair", "poor"] },
+        "flaws": { "type": "array", "items": { "type": "string" } },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "identificationConfidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "searchQuery": { "type": "string" },
+    "currency": { "const": "AUD" },
+    "estimatedSoldCents": { "type": ["integer", "null"], "minimum": 0 },
+    "lowCents": { "type": ["integer", "null"], "minimum": 0 },
+    "highCents": { "type": ["integer", "null"], "minimum": 0 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "basis": { "enum": ["sold_comps", "active_listings", "model_estimate", "none"] },
+    "lowLocalCompConfidence": { "type": "boolean" },
+    "comps": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "priceCents", "adjustedCents", "kind", "marketplace", "soldDate", "url"],
+        "properties": {
+          "title": { "type": "string" },
+          "priceCents": { "type": "integer", "minimum": 0 },
+          "adjustedCents": { "type": "integer", "minimum": 0 },
+          "kind": { "enum": ["sold", "active"] },
+          "marketplace": { "enum": ["EBAY_AU", "EBAY_US", "EBAY_GB"] },
+          "soldDate": { "type": ["string", "null"] },
+          "url": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "visiblePriceTagCents": { "type": ["integer", "null"], "minimum": 0 },
+    "suggestedParcel": { "enum": ["small", "medium", "large", "extra_large", "pickup_only"] },
+    "electrical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["isElectrical", "plug", "needsComplianceCheck"],
+      "properties": {
+        "isElectrical": { "type": "boolean" },
+        "plug": { "enum": ["au", "foreign", "not_visible", "none"] },
+        "needsComplianceCheck": { "type": "boolean" }
+      }
+    },
+    "demandNote": { "type": ["string", "null"] },
+    "notices": { "type": "array", "items": { "type": "string" } }
+  }
+}
