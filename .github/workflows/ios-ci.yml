@@ -24,13 +24,6 @@ jobs:
           swift --version
           xcrun simctl list devices available | grep -i iphone || true
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
-
-      - name: Generate Xcode project
-        id: xcodegen
-        run: xcodegen generate
-
       - name: Build and run kJLogTests
         run: |
           set -o pipefail
@@ -48,11 +41,11 @@ jobs:
           path: TestResults.xcresult
           if-no-files-found: ignore
 
-      # A copy of the repo with the generated kJLog.xcodeproj, ready to open
-      # in Xcode 26. Uploaded whenever the project was generated, even if the
-      # tests failed. Leaves out .git, test results and build products.
-      - name: Package repo with generated Xcode project
-        if: always() && steps.xcodegen.outcome == 'success'
+      # A copy of the repo, including the committed kJLog.xcodeproj, ready to
+      # open in Xcode 26. Uploaded even if the tests failed. Leaves out .git,
+      # test results and build products.
+      - name: Package repo with Xcode project
+        if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/package/kJLog"
           rsync -a \
@@ -64,7 +57,7 @@ jobs:
           test -d "$RUNNER_TEMP/package/kJLog/kJLog.xcodeproj"
 
       - name: Upload Xcode project
-        if: always() && steps.xcodegen.outcome == 'success'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: kJLog-Xcode-Project

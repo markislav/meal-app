@@ -1,0 +1,590 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D072CC3364DED421C5F7103 /* TakeawayTemplatesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 914C7F11BBEC2A665CD8E75A /* TakeawayTemplatesTests.swift */; };
+		12F1DFEB82F4671354AE25A2 /* MealOverrideSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F875B4D7D7219A7495C2D3 /* MealOverrideSheet.swift */; };
+		1C5EF426413368012951E8FB /* BackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 021DD66F000186CDAE7968C9 /* BackupService.swift */; };
+		1E1E49E77DAD338674EFCD07 /* BatchMathServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BD2B806BD29CCE4A7E3CF4D /* BatchMathServiceTests.swift */; };
+		2975C2F9424EEF1A47117B42 /* BatchMathService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 793E401D8871B048C7592A6E /* BatchMathService.swift */; };
+		2AE79FADECEEC7644ED7970C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C13CBDCBE45F815108FF14B /* ContentView.swift */; };
+		31AF7986DA8CEB94B514763E /* LedgerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ECA4DDA03E06598F59C77E6 /* LedgerView.swift */; };
+		3BB9DD31FAED2C4E52BC4589 /* BackupServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7143E562C0121650FC1812A /* BackupServiceTests.swift */; };
+		47A4B63A499BE920A125B077 /* LedgerSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AD19B43050729894E7DABD6 /* LedgerSupport.swift */; };
+		6C75F62CE4F5E2002845AB7E /* HealthKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55980951471B7EE8D10CCFA /* HealthKitManager.swift */; };
+		740F188A635BF921F5A28CCD /* TakeawayDeconstructorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0600264C61D28A5461F460 /* TakeawayDeconstructorView.swift */; };
+		79380135104AD8B753B08CDD /* TakeawayTemplates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BEFC826EBF074B3E92E9FA6 /* TakeawayTemplates.swift */; };
+		7F4F7A9FCF742BEDB104509C /* DefaultStaples.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEE66C3C2D71FAE8845D6BAD /* DefaultStaples.swift */; };
+		8000FAB7A03FA2DD4678184B /* LedgerActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EFFA22336A8212E3398721 /* LedgerActions.swift */; };
+		82E49D2720F3A2D296070E0B /* LedgerCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1846BE74A892E137C644FEA8 /* LedgerCalendar.swift */; };
+		83F429CB8CCD9942D91ED4D2 /* PreviewSampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2288A18F2A9BC147787762BE /* PreviewSampleData.swift */; };
+		974763EF6146A9CF5FA6D7A2 /* SourceComplianceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C7E6E70827374E3E3E8E1D /* SourceComplianceTests.swift */; };
+		BB9384B7749E7C42EAB87635 /* MealModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D9545FAFD26ADDCFC1F4D3F /* MealModels.swift */; };
+		C0E11684CF8BC32ECD9F86BC /* BatchLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 243BF742C19CC8E9D43F94F2 /* BatchLabView.swift */; };
+		CD4542A19423E56F99A5894A /* PlateClarifierSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4D703ED96AC26BA938E856 /* PlateClarifierSheet.swift */; };
+		CF55634EBD22649494EC00DD /* CloudVisionConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB224025101C77617A2A4B4 /* CloudVisionConsent.swift */; };
+		D3951D951F55EF3CABD17E88 /* LedgerDateBoundaryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6123FCE518D268EAFD57FCD /* LedgerDateBoundaryTests.swift */; };
+		E5FA542501EA214B277ADC92 /* kJLogApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAEE039D9363967EAE2B714A /* kJLogApp.swift */; };
+		EBBBDF9E5B4D503A426E9D43 /* LedgerActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A3F9938DEF917EB84869971 /* LedgerActionsTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5493D58DF7668CFCE08DB246 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4BBCC7D5A76700B2C8A00694 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9AF1D2EB3E890BB459A6FCBE;
+			remoteInfo = kJLog;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		021DD66F000186CDAE7968C9 /* BackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupService.swift; sourceTree = "<group>"; };
+		0D9545FAFD26ADDCFC1F4D3F /* MealModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealModels.swift; sourceTree = "<group>"; };
+		16EFFA22336A8212E3398721 /* LedgerActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerActions.swift; sourceTree = "<group>"; };
+		1846BE74A892E137C644FEA8 /* LedgerCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerCalendar.swift; sourceTree = "<group>"; };
+		2288A18F2A9BC147787762BE /* PreviewSampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSampleData.swift; sourceTree = "<group>"; };
+		243BF742C19CC8E9D43F94F2 /* BatchLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchLabView.swift; sourceTree = "<group>"; };
+		2BEFC826EBF074B3E92E9FA6 /* TakeawayTemplates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeawayTemplates.swift; sourceTree = "<group>"; };
+		2C13CBDCBE45F815108FF14B /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4A0600264C61D28A5461F460 /* TakeawayDeconstructorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeawayDeconstructorView.swift; sourceTree = "<group>"; };
+		4AD19B43050729894E7DABD6 /* LedgerSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerSupport.swift; sourceTree = "<group>"; };
+		4BE10F07DBEE832E92F9FA9C /* kJLogTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = kJLogTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		59F875B4D7D7219A7495C2D3 /* MealOverrideSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealOverrideSheet.swift; sourceTree = "<group>"; };
+		5BD2B806BD29CCE4A7E3CF4D /* BatchMathServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchMathServiceTests.swift; sourceTree = "<group>"; };
+		5ECA4DDA03E06598F59C77E6 /* LedgerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerView.swift; sourceTree = "<group>"; };
+		793E401D8871B048C7592A6E /* BatchMathService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchMathService.swift; sourceTree = "<group>"; };
+		914C7F11BBEC2A665CD8E75A /* TakeawayTemplatesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TakeawayTemplatesTests.swift; sourceTree = "<group>"; };
+		9A3F9938DEF917EB84869971 /* LedgerActionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerActionsTests.swift; sourceTree = "<group>"; };
+		C6C7E6E70827374E3E3E8E1D /* SourceComplianceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourceComplianceTests.swift; sourceTree = "<group>"; };
+		D3757A754F54B463C80C2378 /* kJLog.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = kJLog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D7143E562C0121650FC1812A /* BackupServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupServiceTests.swift; sourceTree = "<group>"; };
+		DEB224025101C77617A2A4B4 /* CloudVisionConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudVisionConsent.swift; sourceTree = "<group>"; };
+		DEE66C3C2D71FAE8845D6BAD /* DefaultStaples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultStaples.swift; sourceTree = "<group>"; };
+		EB4D703ED96AC26BA938E856 /* PlateClarifierSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlateClarifierSheet.swift; sourceTree = "<group>"; };
+		F55980951471B7EE8D10CCFA /* HealthKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitManager.swift; sourceTree = "<group>"; };
+		F6123FCE518D268EAFD57FCD /* LedgerDateBoundaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerDateBoundaryTests.swift; sourceTree = "<group>"; };
+		FAEE039D9363967EAE2B714A /* kJLogApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = kJLogApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1CC7D3F293EE474FA6A7A1D3 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				9E41C0FCCDEBFF15B77A01E3 /* kJLogTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		212D87F9B8B0AEEDB1057D15 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0D9545FAFD26ADDCFC1F4D3F /* MealModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		22C9001A66424359752DB4C2 /* Seeds */ = {
+			isa = PBXGroup;
+			children = (
+				DEE66C3C2D71FAE8845D6BAD /* DefaultStaples.swift */,
+			);
+			path = Seeds;
+			sourceTree = "<group>";
+		};
+		28625949B1011ECC19034592 /* BatchLab */ = {
+			isa = PBXGroup;
+			children = (
+				243BF742C19CC8E9D43F94F2 /* BatchLabView.swift */,
+			);
+			path = BatchLab;
+			sourceTree = "<group>";
+		};
+		2BD61C3F6A497A5B6BE966EE = {
+			isa = PBXGroup;
+			children = (
+				7BE225652A1ABCE333C0BF29 /* kJLog */,
+				794B40A7252542B50F09C91D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		794B40A7252542B50F09C91D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D3757A754F54B463C80C2378 /* kJLog.app */,
+				4BE10F07DBEE832E92F9FA9C /* kJLogTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7BE225652A1ABCE333C0BF29 /* kJLog */ = {
+			isa = PBXGroup;
+			children = (
+				FC808FC2B4D445377E986AE2 /* App */,
+				A8893B06E1E477ABE9EF3C56 /* Core */,
+				ABA6397DDDF09D5A6D8BA67C /* Features */,
+				E6D34139E99CFC1EF008B6FF /* Health */,
+				1CC7D3F293EE474FA6A7A1D3 /* Tests */,
+			);
+			path = kJLog;
+			sourceTree = "<group>";
+		};
+		92FF0B6990290B78A824442F /* Ledger */ = {
+			isa = PBXGroup;
+			children = (
+				16EFFA22336A8212E3398721 /* LedgerActions.swift */,
+				4AD19B43050729894E7DABD6 /* LedgerSupport.swift */,
+				5ECA4DDA03E06598F59C77E6 /* LedgerView.swift */,
+				59F875B4D7D7219A7495C2D3 /* MealOverrideSheet.swift */,
+				2288A18F2A9BC147787762BE /* PreviewSampleData.swift */,
+			);
+			path = Ledger;
+			sourceTree = "<group>";
+		};
+		984684FFC0FBF923584B4F43 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				021DD66F000186CDAE7968C9 /* BackupService.swift */,
+				793E401D8871B048C7592A6E /* BatchMathService.swift */,
+				1846BE74A892E137C644FEA8 /* LedgerCalendar.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		991A787AE19CAD343CBE847F /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				DEB224025101C77617A2A4B4 /* CloudVisionConsent.swift */,
+				EB4D703ED96AC26BA938E856 /* PlateClarifierSheet.swift */,
+				4A0600264C61D28A5461F460 /* TakeawayDeconstructorView.swift */,
+				2BEFC826EBF074B3E92E9FA6 /* TakeawayTemplates.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		9E41C0FCCDEBFF15B77A01E3 /* kJLogTests */ = {
+			isa = PBXGroup;
+			children = (
+				D7143E562C0121650FC1812A /* BackupServiceTests.swift */,
+				5BD2B806BD29CCE4A7E3CF4D /* BatchMathServiceTests.swift */,
+				9A3F9938DEF917EB84869971 /* LedgerActionsTests.swift */,
+				F6123FCE518D268EAFD57FCD /* LedgerDateBoundaryTests.swift */,
+				C6C7E6E70827374E3E3E8E1D /* SourceComplianceTests.swift */,
+				914C7F11BBEC2A665CD8E75A /* TakeawayTemplatesTests.swift */,
+			);
+			path = kJLogTests;
+			sourceTree = "<group>";
+		};
+		A8893B06E1E477ABE9EF3C56 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				212D87F9B8B0AEEDB1057D15 /* Models */,
+				22C9001A66424359752DB4C2 /* Seeds */,
+				984684FFC0FBF923584B4F43 /* Services */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		ABA6397DDDF09D5A6D8BA67C /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				28625949B1011ECC19034592 /* BatchLab */,
+				991A787AE19CAD343CBE847F /* Capture */,
+				92FF0B6990290B78A824442F /* Ledger */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		E6D34139E99CFC1EF008B6FF /* Health */ = {
+			isa = PBXGroup;
+			children = (
+				F55980951471B7EE8D10CCFA /* HealthKitManager.swift */,
+			);
+			path = Health;
+			sourceTree = "<group>";
+		};
+		FC808FC2B4D445377E986AE2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2C13CBDCBE45F815108FF14B /* ContentView.swift */,
+				FAEE039D9363967EAE2B714A /* kJLogApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3CC65498A29ED6D4EEC61D27 /* kJLogTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2F9F868BE41248A7E2F11C6A /* Build configuration list for PBXNativeTarget "kJLogTests" */;
+			buildPhases = (
+				02A0112FAF94CA43A2F0ACC1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E5B013F68A3A478CDF602735 /* PBXTargetDependency */,
+			);
+			name = kJLogTests;
+			packageProductDependencies = (
+			);
+			productName = kJLogTests;
+			productReference = 4BE10F07DBEE832E92F9FA9C /* kJLogTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9AF1D2EB3E890BB459A6FCBE /* kJLog */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A462661A38D9AF3FD5027861 /* Build configuration list for PBXNativeTarget "kJLog" */;
+			buildPhases = (
+				98BB9A987E88E09AF9C23548 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = kJLog;
+			packageProductDependencies = (
+			);
+			productName = kJLog;
+			productReference = D3757A754F54B463C80C2378 /* kJLog.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4BBCC7D5A76700B2C8A00694 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					9AF1D2EB3E890BB459A6FCBE = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9517CEF0161E552A807E4EF5 /* Build configuration list for PBXProject "kJLog" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2BD61C3F6A497A5B6BE966EE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 794B40A7252542B50F09C91D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9AF1D2EB3E890BB459A6FCBE /* kJLog */,
+				3CC65498A29ED6D4EEC61D27 /* kJLogTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		02A0112FAF94CA43A2F0ACC1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BB9DD31FAED2C4E52BC4589 /* BackupServiceTests.swift in Sources */,
+				1E1E49E77DAD338674EFCD07 /* BatchMathServiceTests.swift in Sources */,
+				EBBBDF9E5B4D503A426E9D43 /* LedgerActionsTests.swift in Sources */,
+				D3951D951F55EF3CABD17E88 /* LedgerDateBoundaryTests.swift in Sources */,
+				974763EF6146A9CF5FA6D7A2 /* SourceComplianceTests.swift in Sources */,
+				0D072CC3364DED421C5F7103 /* TakeawayTemplatesTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		98BB9A987E88E09AF9C23548 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C5EF426413368012951E8FB /* BackupService.swift in Sources */,
+				C0E11684CF8BC32ECD9F86BC /* BatchLabView.swift in Sources */,
+				2975C2F9424EEF1A47117B42 /* BatchMathService.swift in Sources */,
+				CF55634EBD22649494EC00DD /* CloudVisionConsent.swift in Sources */,
+				2AE79FADECEEC7644ED7970C /* ContentView.swift in Sources */,
+				7F4F7A9FCF742BEDB104509C /* DefaultStaples.swift in Sources */,
+				6C75F62CE4F5E2002845AB7E /* HealthKitManager.swift in Sources */,
+				8000FAB7A03FA2DD4678184B /* LedgerActions.swift in Sources */,
+				82E49D2720F3A2D296070E0B /* LedgerCalendar.swift in Sources */,
+				47A4B63A499BE920A125B077 /* LedgerSupport.swift in Sources */,
+				31AF7986DA8CEB94B514763E /* LedgerView.swift in Sources */,
+				BB9384B7749E7C42EAB87635 /* MealModels.swift in Sources */,
+				12F1DFEB82F4671354AE25A2 /* MealOverrideSheet.swift in Sources */,
+				CD4542A19423E56F99A5894A /* PlateClarifierSheet.swift in Sources */,
+				83F429CB8CCD9942D91ED4D2 /* PreviewSampleData.swift in Sources */,
+				740F188A635BF921F5A28CCD /* TakeawayDeconstructorView.swift in Sources */,
+				79380135104AD8B753B08CDD /* TakeawayTemplates.swift in Sources */,
+				E5FA542501EA214B277ADC92 /* kJLogApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E5B013F68A3A478CDF602735 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9AF1D2EB3E890BB459A6FCBE /* kJLog */;
+			targetProxy = 5493D58DF7668CFCE08DB246 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		034B07771E2790B824968490 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		1415C9182C96723500459E5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = kJLog/App/kJLog.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = kJLog/App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "kJ Log";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.kJLog;
+				PRODUCT_NAME = kJLog;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4A4F367895DE4E45C09565A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.kJLogTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kJLog.app/kJLog";
+			};
+			name = Debug;
+		};
+		553FAE772C242E55CBC9378A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.kJLogTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/kJLog.app/kJLog";
+			};
+			name = Release;
+		};
+		B947B563B63D9208C579E475 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = kJLog/App/kJLog.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = kJLog/App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "kJ Log";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.kJLog;
+				PRODUCT_NAME = kJLog;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D3D53F95FBE9D952121893AB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2F9F868BE41248A7E2F11C6A /* Build configuration list for PBXNativeTarget "kJLogTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A4F367895DE4E45C09565A5 /* Debug */,
+				553FAE772C242E55CBC9378A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9517CEF0161E552A807E4EF5 /* Build configuration list for PBXProject "kJLog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3D53F95FBE9D952121893AB /* Debug */,
+				034B07771E2790B824968490 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A462661A38D9AF3FD5027861 /* Build configuration list for PBXNativeTarget "kJLog" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1415C9182C96723500459E5D /* Debug */,
+				B947B563B63D9208C579E475 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4BBCC7D5A76700B2C8A00694 /* Project object */;
+}

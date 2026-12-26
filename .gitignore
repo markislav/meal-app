@@ -1,6 +1,7 @@
-# XcodeGen output (regenerate with `xcodegen generate`)
-kJLog.xcodeproj/
-# Xcode
+# kJLog.xcodeproj is committed so a plain pull opens in Xcode.
+# Regenerate it with `xcodegen generate` after changing project.yml.
+.DS_Store
 xcuserdata/
+*.xcuserstate
 DerivedData/
 *.xcresult

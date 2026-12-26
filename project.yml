@@ -1,5 +1,7 @@
-# XcodeGen spec for kJ Log. Generate the project with `xcodegen generate`;
-# kJLog.xcodeproj is a build product and is not committed.
+# XcodeGen spec for kJ Log. kJLog.xcodeproj is generated from this file and
+# committed, so a fresh clone opens in Xcode with no setup.
+# After changing this file, run `brew install xcodegen && xcodegen generate`
+# and commit the updated kJLog.xcodeproj alongside it.
 name: kJLog
 
 options:
